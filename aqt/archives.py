@@ -38,11 +38,13 @@ class QtPackage:
     has_mirror = False
 
     def __init__(self, name, archive_url, archive, package_desc, has_mirror=False):
+        """TODO: Implement this function"""
         self.name = name
         self.url = archive_url
         self.archive = archive
         self.desc = package_desc
         self.has_mirror = has_mirror
+        self.mirror = None
 
 
 class QtArchives:
