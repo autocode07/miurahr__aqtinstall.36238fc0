@@ -135,20 +135,8 @@ class Cli():
         self.logger.info("Time elasped: {time:.8f} second".format(time=time.perf_counter() - start_time))
 
     def run_tool(self, args):
-        start_time = time.perf_counter()
-        arch = args.arch
-        tool_name = args.tool_name
-        os_name = args.host
-        output_dir = args.outputdir
-        sevenzip = self._set_sevenzip(args)
-        version = args.version
-        mirror = args.base
-        self._check_mirror(mirror)
-        if not self._check_tools_arg_combination(os_name, tool_name, arch):
-            self.logger.warning("Specified target combination is not valid: {} {} {}".format(os_name, tool_name, arch))
-        QtInstaller(ToolArchives(os_name, tool_name, version, arch, mirror=mirror, logging=self.logger),
-                    logging=self.logger, command=sevenzip, target_dir=output_dir).install()
-        self.logger.info("Time elasped: {time:.8f} second".format(time=time.perf_counter() - start_time))
+        """TODO: Implement this function"""
+        pass
 
     def run_list(self, args):
         print('List Qt packages for %s' % args.qt_version)
