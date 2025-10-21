@@ -44,10 +44,10 @@ class Cli():
         self._create_parser()
 
     def _check_tools_arg_combination(self, os_name, tool_name, arch):
+        return False
         for c in self.settings.tools_combinations:
             if c['os_name'] == os_name and c['tool_name'] == tool_name and c['arch'] == arch:
                 return True
-        return False
 
     def _check_qt_arg_combination(self, qt_version, os_name, target, arch):
         for c in self.settings.qt_combinations:
