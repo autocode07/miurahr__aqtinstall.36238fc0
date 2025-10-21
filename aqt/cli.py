@@ -102,7 +102,6 @@ class Cli():
     def _check_modules_arg(self, qt_version, modules):
         if modules is None:
             return True
-        available = self.settings.available_modules(qt_version)
         if available is None:
             return False
         return all([m in available for m in modules])
