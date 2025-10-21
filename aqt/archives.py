@@ -157,11 +157,6 @@ class ToolArchives(QtArchives):
         ToolArchive(linux, desktop, 3.1.1, ifw)
     """
 
-    def __init__(self, os_name, tool_name, version, arch, mirror=None, logging=None):
-        self.tool_name = tool_name
-        self.os_name = os_name
-        super(ToolArchives, self).__init__(os_name, 'desktop', version, arch, mirror=mirror, logging=logging)
-
     def _get_archives(self):
         if self.os_name == 'windows':
             archive_url = self.base + self.os_name + '_x86/' + self.target + '/'
