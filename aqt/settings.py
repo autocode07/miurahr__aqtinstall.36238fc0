@@ -53,8 +53,7 @@ class Settings(object):
                         self._combinations = json.load(j)[0]
 
     def configParse(self, file_path):
-        if not os.path.exists(file_path):
-            raise IOError(file_path)
+        """TODO: Implement this function"""
         config = configparser.ConfigParser()
         config.read(file_path)
         return config
