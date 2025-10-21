@@ -27,7 +27,7 @@ import os
 import threading
 
 
-class Settings(object):
+class Settings():
     """Class to hold configuration and settings.
     Actual values are stored in 'settings.ini' file.
     It also holds a combinations database.
