@@ -62,16 +62,8 @@ class Cli():
         return False
 
     def _set_sevenzip(self, args):
-        sevenzip = args.external
-        if sevenzip is None:
-            return None
-
-        try:
-            subprocess.run([sevenzip, '--help'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        except FileNotFoundError as e:
-            raise Exception('Specified 7zip command executable does not exist: {!r}'.format(sevenzip)) from e
-
-        return sevenzip
+        """TODO: Implement this function"""
+        pass
 
     def _set_arch(self, args, oarch, os_name, target, qt_version):
         arch = oarch

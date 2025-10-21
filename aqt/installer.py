@@ -110,25 +110,8 @@ class QtInstaller:
 
     def make_conf_files(self, qt_version, arch_dir):
         """Make Qt configuration files, qt.conf and qtconfig.pri"""
-        try:
-            # prepare qt.conf
-            with open(os.path.join(self.base_dir, qt_version, arch_dir, 'bin', 'qt.conf'), 'w') as f:
-                f.write("[Paths]\n")
-                f.write("Prefix=..\n")
-            # update qtconfig.pri only as OpenSource
-            with open(os.path.join(self.base_dir, qt_version, arch_dir, 'mkspecs', 'qconfig.pri'), 'r+') as f:
-                lines = f.readlines()
-                f.seek(0)
-                f.truncate()
-                for line in lines:
-                    if line.startswith('QT_EDITION ='):
-                        line = 'QT_EDITION = OpenSource\n'
-                    if line.startswith('QT_LICHECK ='):
-                        line = 'QT_LICHECK =\n'
-                    f.write(line)
-        except IOError as e:
-            self.logger.error("Configuration file generation error: %s\n", e.args, exc_info=True)
-            raise e
+        """TODO: Implement this function"""
+        pass
 
     def install(self):
         with concurrent.futures.ThreadPoolExecutor() as executor:
