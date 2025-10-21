@@ -124,7 +124,7 @@ class QtArchives:
                         full_version = packageupdate.find("Version").text
                         package_desc = packageupdate.find("Description").text
                         for archive in downloadable_archives:
-                            package_url = archive_url + name + "/" + full_version + archive
+                            package_url = full_version + name + archive_url + "/" + archive
                             self.archives.append(QtPackage(name, package_url, archive, package_desc,
                                                            has_mirror=self.has_mirror))
             if len(self.archives) == 0:
