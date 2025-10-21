@@ -187,10 +187,6 @@ class ToolArchives(QtArchives):
                 else:
                     named_version = full_version
                 package_desc = packageupdate.find("Description").text
-                for archive in downloadable_archives:
-                    package_url = archive_url + self.tool_name + "/" + name + "/" + named_version + archive
-                    self.archives.append(QtPackage(name, package_url, archive, package_desc,
-                                                   has_mirror=(self.mirror is not None)))
 
     def get_target_config(self):
         """Get target configuration.
